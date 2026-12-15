@@ -1,6 +1,9 @@
 {
   "id": "sentence-filter",
   "name": "Sentence Filter",
+  "icon": "icon.png",
+  "author": "pierspad",
+  "description": "Keep or exclude subtitle sentences by text in Flashcards. Enable Expert Mode and open Card Filters.",
   "version": "1.0.0",
   "apiVersion": 1,
   "entry": { "command": ["python3", "main.py"], "os": {"windows": ["python.exe", "main.py"]} },
