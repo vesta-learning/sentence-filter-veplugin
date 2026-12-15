@@ -17,3 +17,22 @@ jobs:
       - run: python vesta_plugin.py test .
       - run: python vesta_plugin.py test . --screen contains
       - run: python -m unittest
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    concurrency: release-main
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts semantic-release@24.2.9 @semantic-release/git@10.0.1
+      - run: ./node_modules/.bin/semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
